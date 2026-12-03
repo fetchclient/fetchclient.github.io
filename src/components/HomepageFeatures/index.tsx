@@ -145,9 +145,18 @@ const FeatureList: FeatureItem[] = [
 function Feature({ title, png, description, link }: FeatureItem) {
   const body = (
     <>
-      <img src={png} alt="" className={styles.icon} loading="lazy" />
-      <Heading as="h3">{title}</Heading>
+      <span className={styles.iconWrap}>
+        <img src={png} alt="" className={styles.icon} loading="lazy" />
+      </span>
+      <Heading as="h4" className={styles.cardTitle}>
+        {title}
+      </Heading>
       <p>{description}</p>
+      {link && (
+        <span className={styles.more}>
+          Learn more <span aria-hidden="true">&rarr;</span>
+        </span>
+      )}
     </>
   );
   return link ? (
@@ -159,18 +168,65 @@ function Feature({ title, png, description, link }: FeatureItem) {
   );
 }
 
+const groups: { title: string; text: string; items: string[] }[] = [
+  {
+    title: "Test & validate",
+    text: "Catch regressions before they ship.",
+    items: [
+      "Code-Free Testing",
+      "Data-Driven Test",
+      "Performance Test",
+      "API Quality Gate Test",
+    ],
+  },
+  {
+    title: "Automate & scale",
+    text: "Chain, schedule and run anywhere.",
+    items: ["Pre-Run Requests", "Scheduled Requests", "CLI", "Mock Server"],
+  },
+  {
+    title: "Built for developers",
+    text: "Private, fast and open by default.",
+    items: [
+      "Open Source",
+      "Lightweight & Fast",
+      "No Backend Required",
+      "AI Prompt Integration",
+    ],
+  },
+];
+
 export default function HomepageFeatures(): ReactNode {
   return (
     <section className={styles.features}>
       <div className="container">
-        <Heading as="h2" className={styles.title}>
-          Everything you need to build and test APIs
-        </Heading>
-        <div className={styles.grid}>
-          {FeatureList.map((props) => (
-            <Feature key={props.title} {...props} />
-          ))}
+        <div className={styles.head}>
+          <span className={styles.eyebrow}>Features</span>
+          <Heading as="h2" className={styles.title}>
+            Everything you need to build and test APIs
+          </Heading>
+          <p className={styles.subtitle}>
+            From your first request to production-grade test suites — without
+            leaving the editor.
+          </p>
         </div>
+        {groups.map((g) => (
+          <div key={g.title} className={styles.group}>
+            <div className={styles.groupHead}>
+              <Heading as="h3" className={styles.groupTitle}>
+                {g.title}
+              </Heading>
+              <span className={styles.groupText}>{g.text}</span>
+            </div>
+            <div className={styles.grid}>
+              {FeatureList.filter((f) => g.items.includes(f.title)).map(
+                (props) => (
+                  <Feature key={props.title} {...props} />
+                ),
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

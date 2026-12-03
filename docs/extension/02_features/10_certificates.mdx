@@ -12,7 +12,7 @@ Client certificates are only used for **HTTPS** requests. HTTP requests ignore a
 
 :::
 
-## ⚙️ How it works
+## How it works
 
 When an HTTPS request is executed, Fetch Client performs the following steps:
 
@@ -56,7 +56,7 @@ Cache HTTPS Agent
 Send Request
 ```
 
-## 📄 Supported Certificate Types
+## Supported Certificate Types
 
 Fetch Client supports both **PEM** and **PFX (PKCS#12)** client certificates.
 
@@ -65,11 +65,11 @@ Fetch Client supports both **PEM** and **PFX (PKCS#12)** client certificates.
 | **PEM**          | Certificate (`.pem`/`.crt`) + Private Key (`.key`) | Standard OpenSSL certificate format.           |
 | **PFX**          | Single `.pfx` or `.p12` file                       | Contains both the certificate and private key. |
 
-## 🌐 Host Matching
+## Host Matching
 
 Certificates are selected automatically based on the request hostname.
 
-### 🎯 Exact Match
+### Exact Match
 
 The configured host must exactly match the request hostname.
 
@@ -85,7 +85,7 @@ https://api.company.com/users
 ✔ Client certificate is used
 ```
 
-### 🌍 Wildcard Match
+### Wildcard Match
 
 Wildcard hosts are also supported.
 
@@ -107,7 +107,7 @@ Does **not** match:
 company.com
 ```
 
-### ⭐ Multiple Wildcards
+### Multiple Wildcards
 
 If multiple wildcard certificates match a hostname, Fetch Client selects the **most specific** match.
 
@@ -120,7 +120,7 @@ Example:
 
 The longest matching wildcard pattern always takes precedence.
 
-## 🏆 Certificate Selection Order
+## Certificate Selection Order
 
 When making an HTTPS request, Fetch Client searches for certificates in the following order:
 
@@ -128,7 +128,7 @@ When making an HTTPS request, Fetch Client searches for certificates in the foll
 2. Most specific wildcard match
 3. No certificate (uses the default HTTPS agent)
 
-## 🛡️ SSL Verification
+## SSL Verification
 
 Fetch Client allows you to enable or disable server certificate verification.
 
@@ -141,7 +141,7 @@ Fetch Client allows you to enable or disable server certificate verification.
 ⚠️ Disabling SSL verification reduces connection security and should only be used in development or testing environments.
 :::
 
-## ⚡HTTPS Agent Caching
+## HTTPS Agent Caching
 
 Creating an HTTPS agent requires reading certificate files from disk.
 
@@ -156,14 +156,14 @@ The cache key includes:
 
 Subsequent requests reuse the cached HTTPS agent instead of reloading certificate files.
 
-### ✨ Benefits
+### Benefits
 
 - Faster request execution
 - Reduced disk I/O
 - Lower memory allocations
 - Better performance during repeated requests
 
-## ✅ Certificate Validation
+## Certificate Validation
 
 Before creating an HTTPS agent, Fetch Client validates the certificate configuration.
 
@@ -184,7 +184,7 @@ The following field is required:
 
 If the file cannot be loaded, the request fails with an error.
 
-## ❌ Common Errors
+## Common Errors
 
 | Error                                   | Cause                                       |
 | --------------------------------------- | ------------------------------------------- |
@@ -193,7 +193,7 @@ If the file cannot be loaded, the request fails with an error.
 | `Unable to load certificate`            | Certificate file could not be read.         |
 | `ENOENT`                                | Certificate file does not exist.            |
 
-## 📝 Configuration Examples
+## Configuration Examples
 
 ### PEM Certificate
 
@@ -222,11 +222,11 @@ If the file cannot be loaded, the request fails with an error.
 
 ---
 
-## ⚙️ Fetch Client Configuration
+## Fetch Client Configuration
 
 TLS certificates are configured through the **Fetch Client Settings** in Visual Studio Code.
 
-### 🛠️ Open Settings
+### Open Settings
 
 1. Open the **Command Palette** (`Ctrl+Shift+P` or `Cmd+Shift+P`).
 2. Search for **Fetch Client: Settings**.
@@ -247,7 +247,7 @@ Alternatively, you can edit your `settings.json` file directly.
   <br />
 </div>
 
-### 📝 Example Configuration
+### Example Configuration
 
 ```json
 {
@@ -272,7 +272,7 @@ Alternatively, you can edit your `settings.json` file directly.
 }
 ```
 
-### ⚙️ Configuration Options
+### Configuration Options
 
 | Property     | Required | Description                                                                                                                   |
 | ------------ | :------: | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -292,7 +292,7 @@ Alternatively, you can edit your `settings.json` file directly.
 🔒 The `passphrase` is stored in plain text in your VS Code `settings.json`. Consider using operating system file permissions to protect sensitive certificate files.
 :::
 
-## 💡 Best Practices
+## Best Practices
 
 - Keep **SSL Verification** enabled whenever possible.
 - Use wildcard certificates only when multiple subdomains share the same client certificate.

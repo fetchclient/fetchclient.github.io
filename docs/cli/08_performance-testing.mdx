@@ -1,6 +1,6 @@
 ---
 id: performance-testing
-title: ⚡ Performance Testing
+title: Performance Testing
 description: Load test requests, folders, collections, or exported collections using the Fetch Client CLI.
 sidebar_position: 8
 slug: /cli/performance-testing
@@ -10,13 +10,13 @@ Run load tests against a single request, folder, collection, or exported collect
 
 Performance testing simulates multiple concurrent virtual users (VUs) sending requests to your APIs, allowing you to measure response times, throughput, and failure rates under load. Reports can also be exported for later analysis.
 
-## 💻 Syntax
+## Syntax
 
 ```bash
 fc-cli perf [options]
 ```
 
-## ⚙️ Options
+## Options
 
 | Option              | Description                                            |
 | ------------------- | ------------------------------------------------------ |
@@ -36,7 +36,7 @@ fc-cli perf [options]
 | `--export`          | Export the performance report                          |
 | `--export-path`     | Directory where reports are saved                      |
 
-## 🎯 Supported Scopes
+## Supported Scopes
 
 Performance tests can be executed against:
 
@@ -45,7 +45,7 @@ Performance tests can be executed against:
 - A collection
 - An exported collection (`--file`)
 
-## 🚀 Basic usage
+## Basic usage
 
 | Action                                        | Command                                                        |
 | --------------------------------------------- | -------------------------------------------------------------- |
@@ -67,7 +67,7 @@ Performance tests can be executed against:
 </div>
 <br />
 
-## 📦 Run an Exported Collection
+## Run an Exported Collection
 
 Fetch Client CLI can execute an **exported collection JSON file** directly.
 
@@ -85,7 +85,7 @@ Running an exported collection is completely self-contained.
 
 :::
 
-## 🔧 Using variable sets
+## Using variable sets
 
 When running against the Fetch Client database, you can override the variable set.
 
@@ -101,7 +101,7 @@ When running from an exported collection, use a variable file instead.
 fc-cli perf --file collection.json --var-file variables.json
 ```
 
-## ⚙️ Performance options
+## Performance options
 
 | Option              | Description                              | Default |
 | ------------------- | ---------------------------------------- | ------- |
@@ -113,7 +113,7 @@ fc-cli perf --file collection.json --var-file variables.json
 | `--rampup-steps`    | Number of ramp steps                     | 5       |
 | `--think-time`      | Delay between waves (milliseconds)       | 0       |
 
-## 📈 Load models
+## Load models
 
 Fetch Client CLI supports four load models.
 
@@ -212,7 +212,7 @@ fc-cli perf \
 
 This model most closely resembles real production traffic patterns.
 
-## 📋 Configuration summary
+## Configuration summary
 
 Before each performance test begins, the CLI prints a summary of the resolved configuration.
 
@@ -229,7 +229,7 @@ The summary includes:
 
 This helps verify the test configuration before requests are executed.
 
-## 📤 Exporting reports
+## Exporting reports
 
 Performance reports can be exported after the test completes or is cancelled.
 
@@ -267,7 +267,7 @@ fc-cli perf \
 | HTML   | Interactive report for sharing     |
 | XML    | Structured report for integrations |
 
-## 🛑 Gracefully stopping a test
+## Gracefully stopping a test
 
 Press **Ctrl+C** while a test is running.
 
@@ -280,7 +280,7 @@ Press **Ctrl+C** while a test is running.
 - **Second Ctrl+C**
   - Immediately terminates the process.
 
-## 🚧 Limits
+## Limits
 
 | Setting          | Maximum      |
 | ---------------- | ------------ |
@@ -290,7 +290,7 @@ Press **Ctrl+C** while a test is running.
 | Ramp-up Duration | 3600 seconds |
 | Think Time       | 300000 ms    |
 
-## 💡 Examples
+## Examples
 
 ### Fixed benchmark
 
@@ -346,7 +346,7 @@ fc-cli perf \
   --export-path ./reports
 ```
 
-## 📝 Notes
+## Notes
 
 - Performance tests can be executed directly against the Fetch Client database or an exported collection.
 - Variable overrides are supported when running against the database.

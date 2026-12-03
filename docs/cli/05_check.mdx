@@ -1,6 +1,6 @@
 ---
 id: check
-title: ✅ Check
+title: Check
 description: Verify that the Fetch Client data directory is valid and all required data files are available.
 sidebar_position: 5
 slug: /cli/check
@@ -17,13 +17,13 @@ It is especially useful when:
 - Troubleshooting missing data
 - Running Fetch Client CLI in CI/CD pipelines
 
-## 💻 Syntax
+## Syntax
 
 ```bash
 fc-cli check
 ```
 
-## 🔍 What Does It Check?
+## What Does It Check?
 
 The command verifies that all required Fetch Client data files are available.
 
@@ -37,7 +37,7 @@ This includes files used to store:
 
 If any required file is missing or inaccessible, the CLI reports the issue.
 
-### 📝 Example
+### Example
 
 Run the check command.
 
@@ -52,7 +52,7 @@ fc-cli check
 
 All required data files are available.
 
-### ❌ Missing Files
+### Missing Files
 
 If one or more required files are missing, the CLI reports the affected files.
 
@@ -65,21 +65,21 @@ Check completed with errors.
 
 Review the reported files before running additional commands.
 
-## 💡 Common Uses
+## Common Uses
 
 - Verify Installation - After installing Fetch Client CLI, verify that it can access the Fetch Client data directory.
 - Verify a Custom Data Directory - If you configured the `FC_DB_PATH` environment variable, run:
 - Before Running Automation - Use the command as a validation step before executing requests.
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
-### 📂 Data Directory Not Found
+### Data Directory Not Found
 
 Ensure that the Fetch Client data directory exists.
 
 If you're using a custom location, verify that `FC_DB_PATH` points to the correct directory.
 
-### 📄 Missing Data Files
+### Missing Data Files
 
 If required files are missing:
 
@@ -87,7 +87,7 @@ If required files are missing:
 - Restore the missing files from a backup if applicable.
 - Verify that the data directory is complete.
 
-### 🔒 Permission Denied
+### Permission Denied
 
 If the CLI cannot access the data directory:
 

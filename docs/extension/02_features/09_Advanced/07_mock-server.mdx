@@ -6,11 +6,11 @@ slug: /extension/features/advanced/mock-server
 
 Spin up a lightweight local HTTP server, right from the extension, that returns pre-defined responses for any route. Useful for prototyping against an API that doesn't exist yet, developing against a flaky or rate-limited backend, or reproducing a specific edge case (an error, a slow response, a conditional payload) on demand - without touching a real server.
 
-## 📂 Opening the Mock Server panel
+## Opening the Mock Server panel
 
 Open **New Mock Server** to create one, or reopen an existing mock server to edit or run it - if a panel for that server is already open, it's brought to the front instead of opening a duplicate.
 
-## 🖥️ Panel layout
+## Panel layout
 
 The header holds the server's identity and controls:
 
@@ -48,7 +48,7 @@ While the server is **running**, Name, Port, Description, adding/deleting routes
 
 Below the header are two tabs: **Routes** and **Logs**.
 
-## 🧭 Routes tab
+## Routes tab
 
 A split view: the route list on the left, the selected route's editor on the right.
 
@@ -97,13 +97,13 @@ if none match, it falls back to the first route on that method + path with **no*
   <br />
 </div>
 
-## 📊 Logs tab
+## Logs tab
 
 A live table of every request the running server has received: **Time**, **Method**, **Path**, **Status**, **Duration**, and **Match** (✓ if a configured route handled it, ✗ if it fell through to the `404` default).
 New entries stream in and the view auto-scrolls to the latest. **Clear** empties the log immediately (also on the server side).
 The log keeps the most recent **200** entries - older ones are dropped automatically, and the log resets each time the server is (re)started.
 
-## ⚡ Generating routes
+## Generating routes
 
 Instead of building routes by hand, generate a starting set from an existing source:
 
@@ -132,7 +132,7 @@ Point at a **local file path** containing an **OpenAPI v3** document, in JSON or
 
 As with collection-based generation, routes that would duplicate an existing method + path are skipped rather than overwriting what's already there.
 
-## 🔒 Limitations
+## Limitations
 
 - **Maximum 5 concurrent running mock servers** at a time.
 - Ports must be in the **1024-9999** range.

@@ -15,7 +15,7 @@ const slides: Slide[] = [
   {
     label: "Extension",
     caption: "AI prompt generation for test cases and documentation",
-    image: "/img/ai-prompt-tab.png",
+    image: "/img/slide/ai-prompt-slide-img.png",
     alt: "Fetch Client AI prompt generation tab in VS Code",
   },
   {
@@ -95,10 +95,22 @@ export default function HeroSlider() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className={styles.viewport} aria-live={paused ? "polite" : "off"}>
-        {slides.map((s, i) => (
-          <SlideImage key={s.image} slide={s} active={i === index} />
-        ))}
+      <div className={styles.frame}>
+        <div className={styles.titleBar}>
+          <span className={styles.lights} aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className={styles.windowTitle}>
+            Fetch Client &mdash; {slides[index].label}
+          </span>
+        </div>
+        <div className={styles.viewport} aria-live={paused ? "polite" : "off"}>
+          {slides.map((s, i) => (
+            <SlideImage key={s.image} slide={s} active={i === index} />
+          ))}
+        </div>
       </div>
       {count > 1 && (
         <div className={styles.controls}>

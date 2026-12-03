@@ -6,7 +6,7 @@ slug: /extension/features/advanced/api-quality-gate
 
 Analyse a single request, a folder, or an entire collection against **52 automated rules** spanning 7 quality dimensions - Functional, Security, Performance, Design, Observability, Test Coverage, and Maintainability. Get a weighted 0-100 score, a PASS / CONDITIONAL PASS / FAIL verdict, a per-issue breakdown with concrete fixes, and a separate CI/CD gate status you can wire into a build pipeline.
 
-## 📂 Opening the Quality Gate panel
+## Opening the Quality Gate panel
 
 | Entry point                                                                           | Resulting scope                                                                       |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ Analyse a single request, a folder, or an entire collection against **52 automat
 
 The panel opens with three tabs: **Rules** (choose which checks run), **Requests** (choose which requests are analysed - collection/folder scope only), and **Result** (the live report, populated once you run the gate).
 
-## 📏 Rules tab
+## Rules tab
 
 Every rule is listed, grouped by dimension, with a checkbox. Use it to permanently turn rules on/off for this workspace:
 
@@ -29,7 +29,7 @@ Every rule is listed, grouped by dimension, with a checkbox. Use it to permanent
 - Selections are written to `.qgrc.json` at the workspace root (`disabledRules`) as soon as you toggle a checkbox, and are picked up by every run for that workspace.
 
 :::info
-**Note:** disabling a rule here removes it from evaluation entirely - it produces no issue and isn't counted anywhere, including in exports. If you want a rule to still be evaluated and audited, use an inline `@qg-disable` tag instead (see [Suppressing rules](#-suppressing-rules) below).
+**Note:** disabling a rule here removes it from evaluation entirely - it produces no issue and isn't counted anywhere, including in exports. If you want a rule to still be evaluated and audited, use an inline `@qg-disable` tag instead (see [Suppressing rules](#suppressing-rules) below).
 :::
 
 <div align="center">
@@ -48,7 +48,7 @@ Every rule is listed, grouped by dimension, with a checkbox. Use it to permanent
   <br />
 </div>
 
-## 📋 Requests tab
+## Requests tab
 
 - **Single Request scope** - this tab simply confirms that request will be analysed; there's nothing to select.
 - **Collection / Folder scope** - a checkbox table lists every request in scope (method, name, URL). Use **Select All** / **Deselect All**, or check individual rows. **Run Gate** stays disabled until at least one request is selected.
@@ -59,7 +59,7 @@ Every rule is listed, grouped by dimension, with a checkbox. Use it to permanent
   <br />
 </div>
 
-## 📊 Result tab
+## Result tab
 
 1. Go to the **Rules** tab and enable/disable checks as needed (optional - all rules run by default).
 2. Go to the **Requests** tab and confirm/select which requests to include (collection/folder scope only).
@@ -74,18 +74,18 @@ Every rule is listed, grouped by dimension, with a checkbox. Use it to permanent
   <br />
 </div>
 
-### 🧭 Aggregate banner
+### Aggregate banner
 
 - A **score ring** shows the aggregate score (0-100), colour-coded: green ≥ 85, orange 70-84, red < 70.
 - A **verdict badge** (✅ PASS / ⚠️ CONDITIONAL PASS / ❌ FAIL) for the whole run.
-- A **CI Gate** badge (PASSED / FAILED) - hover it to see the specific reasons it failed, if any. This is independent of the verdict badge; see [CI/CD gate status](#-cicd-gate-status).
+- A **CI Gate** badge (PASSED / FAILED) - hover it to see the specific reasons it failed, if any. This is independent of the verdict badge; see [CI/CD gate status](#cicd-gate-status).
 - Request count and aggregate score.
 
-### 📋 Summary table
+### Summary table
 
 One row per request, one column per dimension, plus **Overall** and **Verdict**. Each score cell shows an icon and colour: ✅ green (≥ 85), ⚠️ orange (70-84), ❌ red (< 70) - so you can scan for weak spots across an entire collection at a glance.
 
-### 🧩 Breakdown (per request)
+### Breakdown (per request)
 
 Click a request to expand it:
 
@@ -95,7 +95,7 @@ Click a request to expand it:
   - A **Passed Rules** / **Failed Rules** list, so you can see exactly which checks ran and which side of the line each landed on.
 - A note when any issues were **suppressed** by an inline `@qg-disable` tag, with a count.
 
-## 🎯 The 7 quality dimensions
+## The 7 quality dimensions
 
 | Dimension       | Default weight | What it evaluates                                                                                                   |
 | --------------- | -------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -107,9 +107,9 @@ Click a request to expand it:
 | Test Coverage   | 0.10           | Whether the request has assertions covering status, body, headers, and timing, and whether they pass                |
 | Maintainability | 0.10           | Naming, documentation, and use of variables instead of hardcoded values/tokens                                      |
 
-Weights are configurable per workspace via `.qgrc.json` (see [Configuration](#️-configuration-qgrcjson)) and must sum to 1 for the overall score to stay on a 0-100 scale.
+Weights are configurable per workspace via `.qgrc.json` (see [Configuration](#configuration-qgrcjson)) and must sum to 1 for the overall score to stay on a 0-100 scale.
 
-## ⚖️ Scoring model
+## Scoring model
 
 Each failed rule deducts points from its **dimension's** score, based on the issue's severity:
 
@@ -122,7 +122,7 @@ Each failed rule deducts points from its **dimension's** score, based on the iss
 
 A dimension's score is `100 - (sum of deductions for its issues)`, floored at 0. The **overall score** is the weighted average of all seven dimension scores, rounded to the nearest whole number.
 
-## 🚦 Verdicts
+## Verdicts
 
 | Verdict                 | Condition                                                                                                    |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -134,7 +134,7 @@ A single Critical issue always forces a FAIL, regardless of the overall score - 
 
 For a collection/folder run, the **aggregate verdict** is computed the same way, using the average of every request's score and whether any request has a Critical issue.
 
-## 🛑 CI/CD gate status
+## CI/CD gate status
 
 `gateStatus` is a separate pass/fail signal, independent of the PASS/CONDITIONAL PASS/FAIL verdict, meant for build pipelines:
 
@@ -152,7 +152,7 @@ By default the gate fails if there's more than `0` Critical issues across the wh
 | `high`         | unlimited                                      | Max High-severity issues allowed (report-wide)                  |
 | `minScore`     | equal to `thresholds.scoring.conditionalScore` | Minimum aggregate score required                                |
 
-## 🔇 Suppressing rules
+## Suppressing rules
 
 There are two independent ways to turn a rule off, and they behave differently:
 
@@ -169,7 +169,7 @@ Inline tag syntax (place anywhere in the request's Notes):
 @qg-disable *                           // every rule, for this request only
 ```
 
-## 📚 Rule reference
+## Rule reference
 
 ### Functional (7 rules)
 
@@ -258,7 +258,7 @@ Inline tag syntax (place anywhere in the request's Notes):
 | Authentication uses variables  | High             | A configured Bearer token isn't hardcoded   |
 | No empty headers               | Low              | No enabled header has an empty key or value |
 
-## ⚙️ Configuration (`.qgrc.json`)
+## Configuration (`.qgrc.json`)
 
 Placed at the root of your workspace, this file is optional - every field falls back to a sensible default, and the Rules tab writes to it automatically when you toggle checkboxes.
 
@@ -291,25 +291,25 @@ Placed at the root of your workspace, this file is optional - every field falls 
 }
 ```
 
-| Setting                                            | Default                                            | Description                                                                                                               |
-| -------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `thresholds.performance.slowMs`                    | 500                                                | Response time (ms) above which a request is flagged Medium                                                                |
-| `thresholds.performance.verySlowMs`                | 2000                                               | Response time (ms) above which a request is flagged High                                                                  |
-| `thresholds.performance.timeoutMs`                 | 5000                                               | Response time (ms) above which a request is flagged Critical                                                              |
-| `thresholds.performance.payloadWarnBytes`          | 102400 (100 KB)                                    | Payload size above which a Medium warning is raised                                                                       |
-| `thresholds.performance.payloadFailBytes`          | 1048576 (1 MB)                                     | Payload size above which a High warning is raised                                                                         |
-| `thresholds.performance.compressionThresholdBytes` | 10240 (10 KB)                                      | GET response size above which missing compression is flagged                                                              |
-| `thresholds.scoring.passScore`                     | 85                                                 | Minimum overall score for a PASS verdict                                                                                  |
-| `thresholds.scoring.conditionalScore`              | 70                                                 | Minimum overall score to avoid FAIL                                                                                       |
-| `weights`                                          | see [dimensions table](#-the-7-quality-dimensions) | Per-dimension weighting of the overall score - only override the dimensions you want to change; others keep their default |
-| `disabledRules`                                    | `[]`                                               | Rule ids, dimension names, or `"*"` to skip entirely (same as the Rules tab)                                              |
-| `failOn.critical`                                  | 0                                                  | Max Critical issues allowed before the CI gate fails                                                                      |
-| `failOn.high`                                      | unlimited                                          | Max High issues allowed before the CI gate fails                                                                          |
-| `failOn.minScore`                                  | equal to `conditionalScore`                        | Minimum aggregate score required for the CI gate to pass                                                                  |
+| Setting                                            | Default                                           | Description                                                                                                               |
+| -------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `thresholds.performance.slowMs`                    | 500                                               | Response time (ms) above which a request is flagged Medium                                                                |
+| `thresholds.performance.verySlowMs`                | 2000                                              | Response time (ms) above which a request is flagged High                                                                  |
+| `thresholds.performance.timeoutMs`                 | 5000                                              | Response time (ms) above which a request is flagged Critical                                                              |
+| `thresholds.performance.payloadWarnBytes`          | 102400 (100 KB)                                   | Payload size above which a Medium warning is raised                                                                       |
+| `thresholds.performance.payloadFailBytes`          | 1048576 (1 MB)                                    | Payload size above which a High warning is raised                                                                         |
+| `thresholds.performance.compressionThresholdBytes` | 10240 (10 KB)                                     | GET response size above which missing compression is flagged                                                              |
+| `thresholds.scoring.passScore`                     | 85                                                | Minimum overall score for a PASS verdict                                                                                  |
+| `thresholds.scoring.conditionalScore`              | 70                                                | Minimum overall score to avoid FAIL                                                                                       |
+| `weights`                                          | see [dimensions table](#the-7-quality-dimensions) | Per-dimension weighting of the overall score - only override the dimensions you want to change; others keep their default |
+| `disabledRules`                                    | `[]`                                              | Rule ids, dimension names, or `"*"` to skip entirely (same as the Rules tab)                                              |
+| `failOn.critical`                                  | 0                                                 | Max Critical issues allowed before the CI gate fails                                                                      |
+| `failOn.high`                                      | unlimited                                         | Max High issues allowed before the CI gate fails                                                                          |
+| `failOn.minScore`                                  | equal to `conditionalScore`                       | Minimum aggregate score required for the CI gate to pass                                                                  |
 
 You don't need to include every field - only what you want to override.
 
-## 🧪 How requests are evaluated
+## How requests are evaluated
 
 - If a request has a **saved response** (from a previous manual run), the gate analyses that response - nothing is re-executed.
 - If a request has **no saved response**, it's run **live** as part of the gate, through a shared runner (`runLiveQualityGateRequest`) that performs the full pipeline in one go:
@@ -320,7 +320,7 @@ You don't need to include every field - only what you want to override.
 
 This runner is shared between the extension's Quality Gate panel and the `fc-cli qc` command-line tool, so a live-evaluated request behaves identically - same pre-requests, same test execution, same variable updates - whichever surface triggers it.
 
-## 📤 Exporting results
+## Exporting results
 
 Once a report is available, use the **Export** dropdown in the footer:
 
@@ -331,7 +331,7 @@ Once a report is available, use the **Export** dropdown in the footer:
 | **HTML** | A shareable, readable report you can open in a browser or send to teammates.                                                                                       |
 | **XML**  | A structured export for tools that expect XML.                                                                                                                     |
 
-## ⚠️ Limitations
+## Limitations
 
 - The gate reflects the response **as recorded or as observed from your machine** during a live run - it isn't a substitute for server-side APM or a dedicated security scanner.
 - Rules disabled via `.qgrc.json` / the Rules tab are skipped entirely and never appear in results or exports; only inline `@qg-disable` tags are tracked as suppressed issues.
