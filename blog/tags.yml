@@ -1,19 +1,34 @@
-facebook:
-  label: Facebook
-  permalink: /facebook
-  description: Facebook tag description
+fetch-client:
+  label: Fetch Client
+  permalink: /fetch-client
+  description: All Fetch Client release notes and announcements.
 
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
+release:
+  label: Release
+  permalink: /release
+  description: Versioned releases of the Fetch Client extension and CLI.
 
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
+new-features:
+  label: New Features
+  permalink: /new-features
+  description: Releases that introduce new features.
 
-hola:
-  label: Hola
-  permalink: /hola
-  description: Hola tag description
+improvements:
+  label: Improvements
+  permalink: /improvements
+  description: Releases focused on UI, UX and workflow improvements.
+
+bug-fixes:
+  label: Bug Fixes
+  permalink: /bug-fixes
+  description: Releases that include bug fixes.
+
+cli:
+  label: CLI
+  permalink: /cli
+  description: Releases that include Fetch Client CLI changes.
+
+ai:
+  label: AI
+  permalink: /ai
+  description: Releases that include AI-assisted features.

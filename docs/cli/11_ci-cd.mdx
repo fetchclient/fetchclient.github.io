@@ -1,6 +1,6 @@
 ---
 id: ci-cd-integration
-title: 🤖 CI/CD Integration
+title: CI/CD Integration
 description: Integrate Fetch Client CLI into your CI/CD pipelines to automate API testing and validation.
 sidebar_position: 11
 slug: /cli/ci-cd-integration
@@ -17,7 +17,7 @@ Common CI/CD platforms include:
 - GitLab CI/CD
 - Jenkins
 
-## ✅ Before You Begin
+## Before You Begin
 
 Ensure that:
 
@@ -25,7 +25,7 @@ Ensure that:
 - The Fetch Client data directory is available.
 - Environment variables (if required) are configured.
 
-## 🐙 GitHub Actions
+## GitHub Actions
 
 ```yaml
 name: API Tests
@@ -74,7 +74,7 @@ jobs:
           if-no-files-found: error
 ```
 
-## 🔷 Azure DevOps
+## Azure DevOps
 
 ```yaml
 variables:
@@ -109,7 +109,7 @@ steps:
       FC_ENCRYPTION_KEY: $(FC_ENCRYPTION_KEY)
 ```
 
-## 🦊 GitLab CI/CD
+## GitLab CI/CD
 
 ```yaml
 stages:
@@ -129,7 +129,7 @@ api-tests:
     - fc-cli run --col --all --export json
 ```
 
-## ☕ Jenkins
+## Jenkins
 
 ```groovy
 pipeline {

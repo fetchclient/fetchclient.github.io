@@ -2,13 +2,61 @@
   min-width: 0;
 }
 
+.frame {
+  padding: 0;
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-border);
+  border-radius: 16px;
+  box-shadow:
+    var(--fc-shadow-xl),
+    0 0 0 8px var(--fc-brand-soft);
+  overflow: hidden;
+}
+
+.titleBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 1rem;
+  background: var(--fc-surface-sunken);
+  border-bottom: 1px solid var(--fc-border);
+}
+
+.lights {
+  display: flex;
+  gap: 6px;
+}
+
+.lights span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.lights span:nth-child(2) {
+  background: #febc2e;
+}
+
+.lights span:nth-child(3) {
+  background: #28c840;
+}
+
+.windowTitle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--fc-text-muted);
+  white-space: nowrap;
+}
+
 .viewport {
   position: relative;
   aspect-ratio: 1500 / 955;
   background: var(--fc-surface);
-  border: 1px solid var(--fc-border);
-  border-radius: 12px;
-  box-shadow: var(--fc-shadow-hover);
   overflow: hidden;
 }
 
@@ -54,21 +102,30 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 0.6rem 0.9rem;
-  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: #fff;
-  background: rgba(8, 15, 30, 0.78);
+  background: linear-gradient(
+    to top,
+    rgba(11, 17, 32, 0.88) 0%,
+    rgba(11, 17, 32, 0.6) 70%,
+    transparent 100%
+  );
+  padding-top: 1.75rem;
 }
 
 .badge {
   display: inline-block;
   margin-right: 0.6rem;
-  padding: 0.05rem 0.55rem;
+  padding: 0.1rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: #fff;
-  background: var(--fc-nav-active);
+  background: #0277bd;
 }
 
 .controls {
@@ -76,7 +133,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
 }
 
 .dots {
@@ -104,15 +161,22 @@
 }
 
 .arrow {
-  width: 32px;
-  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--fc-border);
   border-radius: 50%;
   background: var(--fc-surface);
-  color: var(--ifm-font-color-base);
+  color: var(--fc-text-body);
   font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
+  box-shadow: var(--fc-shadow-sm);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .arrow:hover {

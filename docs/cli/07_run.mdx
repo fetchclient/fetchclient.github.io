@@ -1,6 +1,6 @@
 ---
 id: run
-title: ▶️ Run
+title: Run
 description: Execute requests, folders, collections, or raw cURL commands using Fetch Client CLI.
 sidebar_position: 7
 slug: /cli/run
@@ -23,13 +23,13 @@ While it runs, Fetch Client CLI automatically:
 - Shows the result
 - Generates reports (optional)
 
-## 💻 Syntax
+## Syntax
 
 ```bash
 fc-cli run [options]
 ```
 
-### ⚙️ Options
+### Options
 
 | Option          | What it does                      |
 | --------------- | --------------------------------- |
@@ -60,7 +60,7 @@ fc-cli run --var "QA Variables"
 The legacy options (--name and --id) are still fully supported for backward compatibility.
 :::
 
-## 📖 Run Commands
+## Run Commands
 
 | Action                                          | Preferred command                                                | Legacy command                                                    |
 | ----------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -85,7 +85,7 @@ The legacy options (--name and --id) are still fully supported for backward comp
 | Export an XML report                            | `fc-cli run --col --all --export xml`                            | Same                                                              |
 | Export to a custom folder                       | `fc-cli run --col --all --export json --export-path "./reports"` | Same                                                              |
 
-## 📨 Run a Request
+## Run a Request
 
 Run a single request by name or ID.
 
@@ -99,7 +99,7 @@ Run a single request by name or ID.
   <img src="/img/cli/fc-run-req.png?raw=true" alt="fc-cli run request" />
 </div>
 
-## 📂 Run a Folder
+## Run a Folder
 
 Run every request in a folder.
 
@@ -117,7 +117,7 @@ Requests run sequentially, in the same order they appear in the Fetch Client ext
 
 ---
 
-## 📚 Run a Collection
+## Run a Collection
 
 Run every request in a collection.
 
@@ -133,7 +133,7 @@ Run every request in a collection.
 
 ---
 
-## 🚀 Run All Collections
+## Run All Collections
 
 Run every request across every collection.
 
@@ -143,7 +143,7 @@ fc-cli run --col --all
 
 ---
 
-## 📦 Run an Exported Collection
+## Run an Exported Collection
 
 Fetch Client CLI can execute an **exported collection JSON file** directly.
 
@@ -201,7 +201,7 @@ Database-based options such as `--var`, `--var-id`, and `--var-name` are **not s
 
 ---
 
-## 🌐 Run a Raw cURL Command
+## Run a Raw cURL Command
 
 Run a raw cURL command without importing it into Fetch Client first.
 
@@ -211,7 +211,7 @@ fc-cli run --curl "curl https://api.example.com/users"
 
 ---
 
-## 🔄 Override the Variable Set
+## Override the Variable Set
 
 By default, requests use the Variable Set linked to the collection. You can temporarily override it when running a request, folder, or collection.
 
@@ -246,7 +246,7 @@ In this case, `--var`, `--var-id`, and `--var-name` are ignored, and the CLI dis
 
 ---
 
-## 🔗 Pre-Requests
+## Pre-Requests
 
 If a request has one or more Pre-Requests configured, Fetch Client CLI executes them automatically before the main request.
 
@@ -266,7 +266,7 @@ No additional command-line options are required.
 
 ---
 
-## ✅ Tests
+## Tests
 
 After each request completes, Fetch Client CLI automatically executes any configured Tests and displays the results.
 
@@ -277,7 +277,7 @@ After each request completes, Fetch Client CLI automatically executes any config
 
 ---
 
-## 📊 Export Reports
+## Export Reports
 
 Use the `--export` option to generate a report after execution completes.
 
@@ -300,7 +300,7 @@ Use the `--export` option to generate a report after execution completes.
 | Export a folder from an exported collection  | `fc-cli run --file collection.json --fol "Authentication" --export json` | `fc-cli run --file collection.json --fol --name "Authentication" --export json` |
 | Export a request from an exported collection | `fc-cli run --file collection.json --req "Login" --export xml`           | `fc-cli run --file collection.json --req --name "Login" --export xml`           |
 
-### 📁 Export to a Custom Folder
+### Export to a Custom Folder
 
 Use `--export-path` to specify where reports are saved.
 
@@ -319,7 +319,7 @@ If omitted, reports are saved to the **fetch-client-exports** folder located alo
 
 ---
 
-## 🔄 Backward Compatibility
+## Backward Compatibility
 
 The simplified syntax is recommended for all new commands and scripts.
 

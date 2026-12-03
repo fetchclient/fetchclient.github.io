@@ -1,6 +1,6 @@
 ---
 id: quality-gate
-title: 🔬 API Quality Gate
+title: API Quality Gate
 description: Run automated API quality checks against a request, folder, collection, or exported collection using the Fetch Client CLI.
 sidebar_position: 10
 slug: /cli/quality-gate
@@ -10,13 +10,13 @@ Run an automated Quality Gate check against a single request, folder, collection
 
 Each request is scored 0-100 across 7 quality dimensions (Functional, Security, Performance, Design, Observability, Test Coverage, Maintainability) using the same rule engine as the extension's Quality Gate panel, and produces a PASS / CONDITIONAL PASS / FAIL verdict plus a separate CI/CD gate status. `qc` exits with code `1` whenever that gate fails, so it drops straight into a build pipeline.
 
-## 💻 Syntax
+## Syntax
 
 ```bash
 fc-cli qc [options]
 ```
 
-## ⚙️ Options
+## Options
 
 | Option          | Description                                                                                     |
 | --------------- | ----------------------------------------------------------------------------------------------- |
@@ -32,7 +32,7 @@ fc-cli qc [options]
 | `--export`      | Export the quality-gate report (`json`, `csv`, `html`, `xml`)                                   |
 | `--export-path` | Directory where reports are saved                                                               |
 
-## 🎯 Supported scopes
+## Supported scopes
 
 Quality checks can be run against:
 
@@ -41,7 +41,7 @@ Quality checks can be run against:
 - A collection, or every collection (`--col --all`)
 - An exported collection (`--file`)
 
-## 🚀 Basic usage
+## Basic usage
 
 | Action                                        | Command                                                           |
 | --------------------------------------------- | ----------------------------------------------------------------- |
@@ -64,7 +64,7 @@ Quality checks can be run against:
 </div>
 <br />
 
-## 📦 Run an exported collection
+## Run an exported collection
 
 Like `run` and `perf`, `qc` can quality-check an **exported collection JSON file** directly.
 
@@ -82,7 +82,7 @@ Running a quality check against an exported collection is completely self-contai
 
 :::
 
-## 🔧 Using variable sets
+## Using variable sets
 
 When running against the Fetch Client database, you can override the variable set:
 
@@ -98,7 +98,7 @@ When running from an exported collection, use a variable file instead:
 fc-cli qc --file collection.json --var-file variables.json
 ```
 
-## 📏 Listing available rules
+## Listing available rules
 
 ```bash
 fc-cli qc --rules
@@ -125,7 +125,7 @@ This is a read-only listing - it doesn't require a scope (`--req`/`--col`/`--fol
 </div>
 <br />
 
-## ⚙️ Using a custom config file
+## Using a custom config file
 
 By default, `qc` looks for a `.qgrc.json` file in the **current working directory**. Pass `--config` to point at a different file:
 
@@ -138,7 +138,7 @@ fc-cli qc --col "User APIs" --config ./configs/ci-strict.qgrc.json
 
 See the extension's Quality Gate documentation for the full `.qgrc.json` schema (`thresholds`, `weights`, `disabledRules`, `failOn`).
 
-## 🧪 How each request is evaluated
+## How each request is evaluated
 
 `qc` uses the same core runner as the extension's Quality Gate panel (`runLiveQualityGateRequest`), so behaviour is identical on both surfaces:
 
@@ -149,7 +149,7 @@ See the extension's Quality Gate documentation for the full `.qgrc.json` schema 
 
 Every request in scope is checked live on each `qc` run - there's no "use the last saved response" step like in the extension panel, since the CLI has no persisted-response concept to fall back to.
 
-## 🖥️ Console output
+## Console output
 
 For each request, `qc` prints its score, verdict, an issue-severity breakdown, and a table of every issue found:
 
@@ -176,7 +176,7 @@ Quality Gate Summary
     - 1 critical issue(s) found (max allowed: 0)
 ```
 
-## 🚦 Exit codes
+## Exit codes
 
 `qc` sets `process.exitCode = 1` whenever `report.gateStatus.passed` is `false` - i.e. the CI/CD gate failed, independent of the PASS/CONDITIONAL PASS/FAIL verdict shown per request. Use this directly to fail a pipeline step:
 
@@ -192,7 +192,7 @@ fc-cli qc --col "User APIs" --config ./ci.qgrc.json
 
 `qc` also exits with `1` on usage errors (missing scope, missing name/id, unreadable/invalid `--config` file, unsupported `--export` format).
 
-## 📤 Exporting reports
+## Exporting reports
 
 ```bash
 fc-cli qc --col "User APIs" --export html
@@ -208,7 +208,7 @@ fc-cli qc --col "User APIs" --export json --export-path ./reports
 
 If `--export-path` is omitted, reports are written to a `fetch-client-exports` folder alongside the Fetch Client database (or the current directory, when running from `--file`).
 
-## 💡 Examples
+## Examples
 
 ### Check a single request
 
@@ -240,7 +240,7 @@ fc-cli qc --file collection.json --fol "Authentication"
 fc-cli qc --rules
 ```
 
-## 📝 Notes
+## Notes
 
 - Quality checks can be executed directly against the Fetch Client database or an exported collection.
 - Every request in scope is run live - `qc` has no saved-response fallback, unlike the extension's Quality Gate panel.

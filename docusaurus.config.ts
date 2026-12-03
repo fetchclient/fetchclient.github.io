@@ -29,6 +29,21 @@ const config: Config = {
         content: "7YQ8fxwOerk4JrUmlS4vENvQG6hUlgxW0VlJIKH4kL4",
       },
     },
+    {
+      tagName: "link",
+      attributes: { rel: "preconnect", href: "https://fonts.googleapis.com" },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossorigin: "anonymous",
+      },
+    },
+  ],
+  stylesheets: [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap",
   ],
   clientModules: ["./src/clientModules/imageZoom.ts"],
   themes: [
@@ -67,6 +82,19 @@ const config: Config = {
   ],
   themeConfig: {
     image: "img/fetch-client.png",
+    metadata: [
+      {
+        name: "keywords",
+        content:
+          "REST API client, VS Code extension, API testing, Postman alternative, performance testing, data-driven testing, CLI, mock server",
+      },
+    ],
+    announcementBar: {
+      id: "star-on-github",
+      content:
+        'Enjoying Fetch Client? Give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/fetchclient/vscode-fetch-client">GitHub</a> and help others discover it.',
+      isCloseable: true,
+    },
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -82,7 +110,7 @@ const config: Config = {
     },
     navbar: {
       title: "Fetch Client",
-      style: "dark",
+      hideOnScroll: false,
       logo: {
         alt: "Fetch Client Logo",
         src: "img/fetch-client.png",
@@ -98,6 +126,11 @@ const config: Config = {
           type: "docSidebar",
           sidebarId: "cliSidebar",
           label: "CLI",
+          position: "left",
+        },
+        {
+          to: "/blog",
+          label: "Release Notes",
           position: "left",
         },
         {
@@ -128,13 +161,30 @@ const config: Config = {
     },
     footer: {
       style: "dark",
+      logo: {
+        alt: "Fetch Client Logo",
+        src: "img/fetch-client.png",
+        href: "/",
+        width: 40,
+        height: 40,
+      },
       links: [
         {
-          title: "Docs",
+          title: "Extension",
           items: [
-            { label: "Extension", to: "/docs/extension/introduction" },
-            { label: "CLI", to: "/docs/cli/introduction" },
-            { label: "What's new", to: "/blog" },
+            { label: "Introduction", to: "/docs/extension/introduction" },
+            { label: "Features", to: "/docs/extension/features/overview" },
+            { label: "Testing", to: "/docs/extension/features/testing" },
+            { label: "FAQ", to: "/docs/extension/faq" },
+          ],
+        },
+        {
+          title: "CLI",
+          items: [
+            { label: "Introduction", to: "/docs/cli/introduction" },
+            { label: "Installation", to: "/docs/cli/installation" },
+            { label: "Run", to: "/docs/cli/run" },
+            { label: "CI/CD Integration", to: "/docs/cli/ci-cd-integration" },
           ],
         },
         {
@@ -148,6 +198,7 @@ const config: Config = {
               label: "Report an issue",
               href: "https://github.com/fetchclient/vscode-fetch-client/issues",
             },
+            { label: "Release Notes", to: "/blog" },
           ],
         },
         {
@@ -157,6 +208,14 @@ const config: Config = {
               label: "VS Code Marketplace",
               href: "https://marketplace.visualstudio.com/items?itemName=GanesanChandran.fetch-client",
             },
+            {
+              label: "npm (CLI)",
+              href: "https://www.npmjs.com/package/@fetch-client/cli",
+            },
+            {
+              label: "Privacy & Security",
+              to: "/docs/extension/privacy-and-security",
+            },
             { label: "Credits", to: "/docs/credits" },
           ],
         },
@@ -165,7 +224,7 @@ const config: Config = {
     },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ["bash", "powershell", "json"],
     },
     markdown: {
